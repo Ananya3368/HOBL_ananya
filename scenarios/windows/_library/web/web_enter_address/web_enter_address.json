@@ -69,7 +69,7 @@
         "description": "Tag start of page load",
         "enabled": true,
         "id": "17XM795",
-        "include_path": "..\\..\\misc\\etw_event_tag",
+        "include_path": "scenarios\\windows\\_library\\misc\\etw_event_tag",
         "params": [
             {
                 "name": "[event_tag]",
@@ -184,7 +184,7 @@
         "description": "Tag end of page load",
         "enabled": true,
         "id": "17XM7TF",
-        "include_path": "..\\..\\misc\\etw_event_tag",
+        "include_path": "scenarios\\windows\\_library\\misc\\etw_event_tag",
         "params": [
             {
                 "name": "[event_tag]",

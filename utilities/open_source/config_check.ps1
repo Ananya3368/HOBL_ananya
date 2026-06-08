@@ -1120,6 +1120,9 @@ else {
     Write-KeyVal "Product" $Win32_ComputerSystem.Model
     Write-KeyVal "Product Mfg" $Win32_ComputerSystem.Manufacturer
 
+    # DUT Type (hardware platform; populated from profile via OverrideString to select SOC power formula)
+    Write-KeyVal "DUT Type" ""
+
     # Get Wi-Fi vs LTE
     GetLTEStatus -shortVersion
 

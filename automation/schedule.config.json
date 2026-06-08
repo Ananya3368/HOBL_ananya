@@ -1,0 +1,32 @@
+{
+    "_comment": "HOBL automation schedule. Edit 'jobs' to add/remove DUTs. Each job points at a HOBLweb PlanID created once via the HOBLweb UI; daily_run.ps1 reads that plan's content and re-submits it as a new plan with AutoResubmit set so it cycles 'runsPerDay' times.",
+
+    "hoblwebBaseUrl":   "http://localhost",
+    "logDir":           "",
+    "logRetentionDays": 30,
+
+    "overlap": "skip",
+
+    "submit": {
+        "timeoutSec":  30,
+        "maxAttempts": 5,
+        "backoffSec":  [5, 15, 60, 180, 600]
+    },
+
+    "monitor": {
+        "_comment":    "After submitting, daily_run.ps1 stays attached and polls HOBLweb every 'intervalSec' seconds, logging the current PlanID / cycle / scenario / status until the AutoResubmit chain finishes or 'maxHours' elapses. Set 'enabled' to false to revert to fire-and-forget.",
+        "enabled":     true,
+        "intervalSec": 45,
+        "maxHours":    8
+    },
+
+    "jobs": [
+        {
+            "name":       "Pantherlake08_intern_teams2",
+            "planId":     31,
+            "runsPerDay": 3,
+            "enabled":    true,
+            "_comment":   "Template PlanID 31 in HOBLweb (profile=Pantherlake08, plan=intern_teams2). runsPerDay=3 -> AutoResubmit=2."
+        }
+    ]
+}

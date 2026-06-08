@@ -47,6 +47,7 @@ _CONFIG_FIELD_MAP = {
     "Capture Time": "capture_time",
     "Mobility": "mobility",
     "Bitlocker State": "bitlocker_state",
+    "DUT Type": "dut_type",
 }
 
 _CONFIG_INT_FIELDS = {"memory_size_gb", "storage_size_gb", "battery_cycles",
