@@ -12,6 +12,7 @@ from utilities.extractor.parsers import (
     parse_run_info,
 )
 from utilities.extractor.power_calculate import (
+    calculate_battery_life_hr,
     calculate_power_metrics,
     calculate_record_time_min,
 )
@@ -49,6 +50,10 @@ def extract_run(run_dir: Path) -> dict | None:
     record_time = calculate_record_time_min(run_dir)
     if record_time is not None:
         power_calc.append({"name": "record_time", "value": round(record_time, 6), "unit": "min"})
+    sys_power = next((m["value"] for m in power_calc if m["name"] == "system_power"), None)
+    battery_life = calculate_battery_life_hr(run_dir, sys_power)
+    if battery_life is not None:
+        power_calc.append({"name": "battery_life", "value": round(battery_life, 6), "unit": "hour"})
     perf = parse_perf_metrics(run_dir)
     etl = parse_etl_files(run_dir)
 
